@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Arena — Lima, Perú</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <style>
+        :root {
+            --gold: #C9A96E;
+            --gold-light: #E8D5A3;
+            --gold-dark: #9A7340;
+            --dark: #1A1209;
+            --cream: #F9F4EC;
+            --cream-dark: #F0E8D8;
+            --text: #3A2E1C;
+            --text-light: #7A6A50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 60px;
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(26, 18, 9, 0.96);
+            backdrop-filter: blur(12px);
+            padding: 16px 60px;
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-logo {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .nav-logo .wordmark {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 300;
+            color: white;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        .nav-logo .tagline {
+            font-size: 9px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 300;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 400;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: transparent !important;
+            border: 1px solid var(--gold) !important;
+            color: var(--gold) !important;
+            padding: 9px 22px !important;
+            font-size: 10px !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold) !important;
+            color: var(--dark) !important;
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, rgba(26, 18, 9, 0.55) 0%, rgba(26, 18, 9, 0.28) 50%, rgba(26, 18, 9, 0.65) 100%),
+                url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1800&q=80') center/cover no-repeat;
+            animation: slowZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from {
+                transform: scale(1.0);
+            }
+
+            to {
+                transform: scale(1.08);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            animation: fadeUp 1.2s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-eyebrow {
+            font-size: 10px;
+            letter-spacing: 6px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(52px, 8vw, 96px);
+            font-weight: 300;
+            line-height: 1.0;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .hero-subtitle {
+            font-size: 12px;
+            font-weight: 300;
+            letter-spacing: 5px;
+            color: rgba(255, 255, 255, 0.55);
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        /* SEARCH */
+        .search-bar {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 3px;
+            display: flex;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeUp 1.4s ease 0.2s both;
+            overflow: hidden;
+        }
+
+        .search-field {
+            flex: 1;
+            padding: 22px 26px;
+            border-right: 1px solid #e8e0d0;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field-label {
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .field-input {
+            border: none;
+            outline: none;
+            font-family: 'Jost', sans-serif;
+            font-size: 14px;
+            color: var(--text);
+            background: transparent;
+            width: 100%;
+        }
+
+        .search-btn {
+            background: var(--gold-dark);
+            color: white;
+            border: none;
+            padding: 0 38px;
+            font-family: 'Jost', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s;
+            white-space: nowrap;
+            line-height: 1.5;
+        }
+
+        .search-btn:hover {
+            background: var(--dark);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: fadeUp 1.6s ease 0.4s both;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 48px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollAnim 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollAnim {
+
+            0%,
+            100% {
+                opacity: 0.4
+            }
+
+            50% {
+                opacity: 1
+            }
+        }
+
+        /* EXPERIENCE SPLIT */
+        .experience {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 580px;
+        }
+
+        .exp-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exp-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .exp-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .exp-content {
+            padding: 80px 70px;
+            background: var(--dark);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-tag {
+            font-size: 9px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 14px;
+            font-weight: 400;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(34px, 4vw, 52px);
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .exp-content .section-title {
+            color: white;
+        }
+
+        .section-desc {
+            font-size: 14px;
+            line-height: 1.85;
+            color: var(--text-light);
+            max-width: 500px;
+            font-weight: 300;
+        }
+
+        .exp-content .section-desc {
+            color: rgba(255, 255, 255, 0.58);
+        }
+
+        .exp-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 48px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(201, 169, 110, 0.3);
+        }
+
+        .stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 40px;
+            font-weight: 300;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.45);
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        /* ROOMS */
+        .rooms-preview {
+            background: var(--cream);
+            padding: 100px 60px;
+            text-align: center;
+        }
+
+        .rooms-preview .section-desc {
+            margin: 0 auto 16px;
+        }
+
+        .divider-gold {
+            width: 50px;
+            height: 1px;
+            background: var(--gold);
+            margin: 20px auto 60px;
+            display: block;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .room-card {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+        }
+
+        .room-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+            display: block;
+        }
+
+        .room-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .room-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26, 18, 9, 0.88) 0%, transparent 55%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 34px 30px;
+            color: white;
+        }
+
+        .room-cat {
+            font-size: 9px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .room-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 300;
+            margin-bottom: 6px;
+        }
+
+        .room-price {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+        }
+
+        .room-price span {
+            color: var(--gold-light);
+            font-size: 17px;
+        }
+
+        .room-arrow {
+            position: absolute;
+            bottom: 34px;
+            right: 30px;
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        .room-card:hover .room-arrow {
+            opacity: 1;
+            transform: translateY(0);
+            border-color: var(--gold);
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .view-all {
+            margin-top: 54px;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            border: 1px solid var(--gold-dark);
+            color: var(--gold-dark);
+            padding: 15px 46px;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-family: 'Jost', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--gold-dark);
+            color: white;
+        }
+
+        /* AMENITIES */
+        .amenities {
+            background: var(--cream-dark);
+            padding: 100px 60px;
+        }
+
+        .amenities-inner {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .amenity-icon {
+            width: 46px;
+            height: 46px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+
+        .amenity-name {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .amenity-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 300;
+            line-height: 1.65;
+        }
+
+        /* TESTIMONIAL */
+        .testimonial {
+            background: var(--dark);
+            padding: 100px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 280px;
+            color: rgba(201, 169, 110, 0.06);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .testimonial-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(20px, 3vw, 32px);
+            font-weight: 300;
+            font-style: italic;
+            color: white;
+            max-width: 680px;
+            margin: 0 auto 28px;
+            line-height: 1.55;
+            position: relative;
+        }
+
+        .testimonial-author {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0F0A04;
+            padding: 60px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 12px;
+        }
+
+        .footer-inner {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            margin-bottom: 28px;
+        }
+
+        .footer-brand .wordmark {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 300;
+            color: white;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .footer-brand p {
+            line-height: 1.85;
+            font-weight: 300;
+            max-width: 250px;
+        }
+
+        .footer-col h4 {
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 18px;
+            font-weight: 400;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.4);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 300;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <div class="nav-logo">
+            <span class="wordmark">Hotel Arena</span>
+            <span class="tagline">Lima, Perú · Est. 2018</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Inicio</a></li>
+            <li><a href="rooms.html">Habitaciones</a></li>
+            <li id="nav-auth-item"><a href="login.html" class="nav-cta">Acceder</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <p class="hero-eyebrow">Bienvenido a Hotel Arena</p>
+            <h1 class="hero-title">Donde el <em>lujo</em><br>se encuentra<br>con la calma</h1>
+            <p class="hero-subtitle">Lima · Perú</p>
+            <div class="search-bar">
+                <div class="search-field">
+                    <span class="field-label">Llegada</span>
+                    <input type="date" class="field-input" id="checkin">
+                </div>
+
+                <div class="search-field">
+                    <span class="field-label">Salida</span>
+                    <input type="date" class="field-input" id="checkout">
+                </div>
+
+                <div class="search-field">
+                    <span class="field-label">Huéspedes</span>
+                    <select class="field-input" id="huespedes">
+                        <option value="1">1 Huésped</option>
+                        <option value="2" selected>2 Huéspedes</option>
+                        <option value="3">3 Huéspedes</option>
+                        <option value="4">4 Huéspedes</option>
+                    </select>
+                </div>
+
+                <button class="search-btn" onclick="buscarDisponibilidad()">
+                    Buscar<br>Disponibilidad
+                </button>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <div class="scroll-line"></div>
+            <span>Descubrir</span>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <div class="experience">
+        <div class="exp-image">
+            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900&q=80" alt="Interior hotel">
+        </div>
+        <div class="exp-content">
+            <p class="section-tag">Nuestra Esencia</p>
+            <h2 class="section-title">Una experiencia <em>diseñada</em> para ti</h2>
+            <p class="section-desc">Hotel Arena combina arquitectura contemporánea con la calidez del servicio
+                personalizado.
+                Cada detalle ha sido cuidado para crear estancias memorables en el corazón de Lima.</p>
+            <div class="exp-stats">
+                <div>
+                    <div class="stat-num">48</div>
+                    <div class="stat-label">Habitaciones</div>
+                </div>
+                <div>
+                    <div class="stat-num">3</div>
+                    <div class="stat-label">Categorías</div>
+                </div>
+                <div>
+                    <div class="stat-num">99%</div>
+                    <div class="stat-label">Satisfacción</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ROOMS PREVIEW -->
+    <section class="rooms-preview">
+        <p class="section-tag">Nuestras Habitaciones</p>
+        <h2 class="section-title">Confort en <em>cada categoría</em></h2>
+        <p class="section-desc">Desde nuestra habitación Estándar hasta la Suite Premium, todas diseñadas con materiales
+            de
+            primera y amenidades completas.</p>
+        <span class="divider-gold"></span>
+        <div class="rooms-grid" id="roomsPreviewContainer">
+            <!-- Cargado vía JS -->
+        </div>
+        <div class="view-all">
+            <a href="rooms.html" class="btn-outline">Ver todas las habitaciones</a>
+        </div>
+    </section>
+
+    <!-- AMENITIES -->
+    <section class="amenities">
+        <div class="amenities-inner">
+            <div class="amenities-intro">
+                <p class="section-tag">Servicios</p>
+                <h2 class="section-title">Más que una <em>estancia</em></h2>
+                <p class="section-desc">Disfruta de instalaciones de primer nivel diseñadas para tu bienestar y
+                    productividad.</p>
+            </div>
+            <div class="amenities-grid">
+                <div class="amenity-item">
+                    <div class="amenity-icon">☕</div>
+                    <div class="amenity-name">Desayuno Buffet</div>
+                    <div class="amenity-desc">Variedad de productos locales y frescos cada mañana.</div>
+                </div>
+                <div class="amenity-item">
+                    <div class="amenity-icon">📶</div>
+                    <div class="amenity-name">Wi-Fi Alta Velocidad</div>
+                    <div class="amenity-desc">Conexión estable en todas las áreas del hotel.</div>
+                </div>
+                <div class="amenity-item">
+                    <div class="amenity-icon">🚗</div>
+                    <div class="amenity-name">Estacionamiento</div>
+                    <div class="amenity-desc">Seguro y gratuito para todos nuestros huéspedes.</div>
+                </div>
+                <div class="amenity-item">
+                    <div class="amenity-icon">🏊</div>
+                    <div class="amenity-name">Piscina & Spa</div>
+                    <div class="amenity-desc">Zona de relajación abierta de 8:00 AM a 10:00 PM.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIAL -->
+    <section class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"La atención al detalle y la calidez del personal hicieron que mi viaje de negocios
+            se sintiera como unas vacaciones. Definitivamente mi hotel favorito en Lima."</p>
+        <p class="testimonial-author">— Elena Rodriguez, Madrid</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="wordmark">Hotel Arena</span>
+                <p>Elevando el estándar de hospitalidad en el corazón de Lima desde 2018.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="rooms.html">Habitaciones</a></li>
+                    <li><a href="#">Servicios</a></li>
+                    <li><a href="login.html">Mi Cuenta</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="#">Av. La Marina 123, Lima</a></li>
+                    <li><a href="#">+51 1 234 5678</a></li>
+                    <li><a href="#">reservas@hotelarena.pe</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacidad</a></li>
+                    <li><a href="#">Términos</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Hotel Arena. Todos los derechos reservados.</span>
+            <span>Diseñado con pasión en Perú.</span>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Navbar scroll effect
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                if (window.scrollY > 50) nav.classList.add('scrolled');
+                else nav.classList.remove('scrolled');
+            });
+
+            // Actualizar navbar con estado de sesión
+            AuthService.updateNavbar();
+
+            // Cargar habitaciones
+            cargarPreviewHabitaciones();
+        });
+
+        function buscarDisponibilidad() {
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            if (!checkin || !checkout) {
+                alert('Por favor selecciona las fechas de estancia.');
+                return;
+            }
+            window.location.href = `rooms.html?checkin=${checkin}&checkout=${checkout}`;
+        }
+
+        function cargarPreviewHabitaciones() {
+            fetch("/tipos-habitacion", {
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + (AuthService.getToken() || "")
+                }
+            })
+                .then(res => res.json())
+                .then(data => {
+                    const container = document.getElementById("roomsPreviewContainer");
+                    if (!container) return;
+                    container.innerHTML = ''; // Limpiar
+
+                    // limitar a 3 (preview)
+                    const tipos = data.slice(0, 3);
+
+                    tipos.forEach(tipo => {
+                        const card = `
+                        <div class="room-card">
+                            <img src="${obtenerImagen(tipo.nombre)}" alt="${tipo.nombre}">
+                            
+                            <div class="room-overlay">
+                                <span class="room-cat">${tipo.nombre}</span>
+                                <div class="room-name">${tipo.nombre}</div>
+                                <div class="room-price">Capacidad: <span>${tipo.capacidad} personas</span></div>
+                            </div>
+
+                            <a href="rooms.html" class="room-arrow">→</a>
+                        </div>
+                        `;
+                        container.innerHTML += card;
+                    });
+                })
+                .catch(err => console.error("Error preview:", err));
+        }
+
+        function obtenerImagen(nombre) {
+            const n = nombre.toLowerCase();
+            if (n.includes("simple")) return "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=80";
+            if (n.includes("doble")) return "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=700&q=80";
+            if (n.includes("suite") || n.includes("premium")) return "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=700&q=80";
+            return "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700&q=80";
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+
+</html>

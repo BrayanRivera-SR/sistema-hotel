@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceder — Hotel Arena</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A96E;
+      --gold-light: #E8D5A3;
+      --gold-dark: #9A7340;
+      --dark: #1A1209;
+      --cream: #F9F4EC;
+      --cream-dark: #F0E8D8;
+      --text: #3A2E1C;
+      --text-light: #7A6A50;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAV */
+    nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 60px;
+    }
+
+    .nav-logo .wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 300;
+      color: white;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .nav-logo .tagline {
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 300;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 400;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* LAYOUT */
+    .login-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      flex: 1;
+      min-height: 100vh;
+    }
+
+    /* LEFT PANEL */
+    .login-visual {
+      position: relative;
+      overflow: hidden;
+      background: url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1200&q=80') center/cover no-repeat;
+    }
+
+    .login-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(26, 18, 9, 0.65) 0%, rgba(26, 18, 9, 0.4) 60%, rgba(26, 18, 9, 0.7) 100%);
+    }
+
+    .visual-content {
+      position: relative;
+      z-index: 1;
+      padding: 120px 60px 60px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .visual-content .spacer {
+      flex: 1;
+    }
+
+    .visual-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 300;
+      font-style: italic;
+      color: white;
+      line-height: 1.4;
+      margin-bottom: 24px;
+      max-width: 400px;
+    }
+
+    .visual-quote em {
+      color: var(--gold-light);
+      font-style: normal;
+    }
+
+    .visual-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .visual-tagline {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: 300;
+    }
+
+    .visual-perks {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .perk-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .perk-text {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    /* RIGHT PANEL */
+    .login-form-panel {
+      background: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 80px;
+    }
+
+    .form-wrap {
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .form-eyebrow {
+      font-size: 9px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 300;
+      color: var(--dark);
+      margin-bottom: 6px;
+      line-height: 1.1;
+    }
+
+    .form-title em {
+      font-style: italic;
+      color: var(--gold-dark);
+    }
+
+    .form-subtitle {
+      font-size: 13px;
+      color: var(--text-light);
+      font-weight: 300;
+      margin-bottom: 48px;
+    }
+
+    /* TABS */
+    .form-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 36px;
+      border-bottom: 1px solid #e8e0d0;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-family: 'Jost', sans-serif;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      color: var(--text-light);
+      transition: all 0.3s;
+      margin-bottom: -1px;
+      font-weight: 400;
+    }
+
+    .tab-btn.active {
+      color: var(--gold-dark);
+      border-bottom-color: var(--gold-dark);
+      font-weight: 500;
+    }
+
+    /* FORM */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .form-input {
+      width: 100%;
+      border: 1px solid #e0d8cc;
+      padding: 14px 18px;
+      font-family: 'Jost', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--cream);
+      outline: none;
+      transition: all 0.3s;
+      border-radius: 0;
+    }
+
+    .form-input:focus {
+      border-color: var(--gold);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+    }
+
+    .form-input::placeholder {
+      color: #b8a890;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* FORGOT */
+    .forgot-link {
+      display: block;
+      text-align: right;
+      font-size: 11px;
+      color: var(--text-light);
+      text-decoration: none;
+      margin-top: -10px;
+      margin-bottom: 28px;
+      transition: color 0.3s;
+    }
+
+    .forgot-link:hover {
+      color: var(--gold-dark);
+    }
+
+    /* SUBMIT */
+    .btn-submit {
+      width: 100%;
+      background: var(--gold-dark);
+      color: white;
+      border: none;
+      padding: 17px;
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-bottom: 20px;
+    }
+
+    .btn-submit:hover {
+      background: var(--dark);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    /* DIVIDER */
+    .or-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      color: var(--text-light);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .or-line {
+      flex: 1;
+      height: 1px;
+      background: #e8e0d0;
+    }
+
+    /* SOCIAL */
+    .btn-social {
+      width: 100%;
+      background: white;
+      border: 1px solid #e0d8cc;
+      padding: 14px;
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: border-color 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--text);
+    }
+
+    .btn-social:hover {
+      border-color: var(--gold);
+      background: var(--cream);
+    }
+
+    /* SWITCH */
+    .form-switch {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .form-switch a {
+      color: var(--gold-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .form-switch a:hover {
+      text-decoration: underline;
+    }
+
+    /* PANEL VISIBILITY */
+    .form-panel {
+      display: none;
+    }
+
+    .form-panel.active {
+      display: block;
+      animation: panelFade 0.3s ease;
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      background: var(--dark);
+      color: white;
+      padding: 16px 28px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      border-left: 3px solid var(--gold);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+      display: none;
+      animation: toastIn 0.4s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    @keyframes toastIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1
+      }
+    }
+
+    /* ERROR */
+    .field-error {
+      font-size: 10px;
+      color: #c62828;
+      margin-top: 5px;
+      letter-spacing: 1px;
+      display: none;
+    }
+
+    .form-input.error {
+      border-color: #c62828;
+    }
+
+    /* ADMIN NOTE */
+    .admin-note {
+      background: var(--cream-dark);
+      border-left: 2px solid var(--gold);
+      padding: 12px 16px;
+      font-size: 11px;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      display: none;
+    }
+
+    .admin-note strong {
+      color: var(--gold-dark);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <span class="wordmark">Hotel Arena</span>
+      <span class="tagline">Lima, Perú · Est. 2018</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="rooms.html">Habitaciones</a></li>
+    </ul>
+  </nav>
+
+  <!-- LAYOUT -->
+  <div class="login-layout">
+
+    <!-- VISUAL LEFT -->
+    <div class="login-visual">
+      <div class="visual-content">
+        <div class="spacer"></div>
+        <p class="visual-tagline">Hotel Arena · Lima</p>
+        <div class="visual-divider"></div>
+        <div class="visual-quote">Tu próxima estancia perfecta comienza <em>aquí</em></div>
+        <div class="visual-perks">
+          <div class="perk">
+            <div class="perk-dot"></div><span class="perk-text">Accede al historial de tus reservas</span>
+          </div>
+          <div class="perk">
+            <div class="perk-dot"></div><span class="perk-text">Gestiona tus fechas y preferencias</span>
+          </div>
+          <div class="perk">
+            <div class="perk-dot"></div><span class="perk-text">Recibe confirmaciones al instante</span>
+          </div>
+          <div class="perk">
+            <div class="perk-dot"></div><span class="perk-text">Beneficios exclusivos para miembros</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM RIGHT -->
+    <div class="login-form-panel">
+      <div class="form-wrap">
+        <p class="form-eyebrow">Portal de Huéspedes</p>
+        <h1 class="form-title">Bienvenido<br><em>de vuelta</em></h1>
+        <p class="form-subtitle" id="formSubtitle">Inicia sesión para gestionar tus reservas.</p>
+
+        <!-- TABS -->
+        <div class="form-tabs">
+          <button class="tab-btn active" onclick="switchTab('login', this)">Iniciar Sesión</button>
+          <button class="tab-btn" onclick="switchTab('register', this)">Registrarse</button>
+          <button class="tab-btn" onclick="switchTab('admin', this)">Admin</button>
+        </div>
+
+        <!-- LOGIN PANEL -->
+        <div class="form-panel active" id="panel-login">
+          <div class="form-group">
+            <label class="form-label">Correo electrónico</label>
+            <input type="email" class="form-input" id="loginEmail" placeholder="tu@correo.com">
+            <span class="field-error" id="loginEmailErr">Ingresa un correo válido</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contraseña</label>
+            <input type="password" class="form-input" id="loginPass" placeholder="••••••••">
+            <span class="field-error" id="loginPassErr">La contraseña es requerida</span>
+          </div>
+          <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+          <button class="btn-submit" onclick="handleLogin()">Ingresar al Portal</button>
+          <div class="or-divider"><span class="or-line"></span>o<span class="or-line"></span></div>
+          <button class="btn-social">
+            <svg width="16" height="16" viewBox="0 0 24 24">
+              <path fill="#4285F4"
+                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+              <path fill="#34A853"
+                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+              <path fill="#FBBC05"
+                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+              <path fill="#EA4335"
+                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+            </svg>
+            Continuar con Google
+          </button>
+        </div>
+
+        <!-- REGISTER PANEL -->
+        <div class="form-panel" id="panel-register">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-input" id="regNombre" placeholder="Juan">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Apellido</label>
+              <input type="text" class="form-input" id="regApellido" placeholder="Pérez">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Correo electrónico</label>
+            <input type="email" class="form-input" id="regEmail" placeholder="tu@correo.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contraseña</label>
+            <input type="password" class="form-input" id="regPass" placeholder="Mín. 8 caracteres">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirmar contraseña</label>
+            <input type="password" class="form-input" id="regPass2" placeholder="Repite la contraseña">
+            <span class="field-error" id="regPassErr">Las contraseñas no coinciden</span>
+          </div>
+          <button class="btn-submit" onclick="handleRegister()">Crear Cuenta</button>
+        </div>
+
+        <!-- ADMIN PANEL -->
+        <div class="form-panel" id="panel-admin">
+          <div class="admin-note" id="adminNote" style="display:block">
+            <strong>Acceso Administrador</strong><br>
+            Panel de gestión de habitaciones, reservas y usuarios del sistema.
+          </div>
+          <div class="form-group">
+            <label class="form-label">Usuario administrador</label>
+            <input type="text" class="form-input" id="adminUser" placeholder="admin@hotelarena.pe">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contraseña</label>
+            <input type="password" class="form-input" id="adminPass" placeholder="••••••••">
+          </div>
+          <button class="btn-submit" onclick="handleAdmin()">Ingresar al Panel Admin</button>
+        </div>
+
+        <!-- SWITCH TEXT -->
+        <div class="form-switch" id="formSwitch">
+          ¿No tienes cuenta? <a href="#"
+            onclick="switchTab('register', document.querySelectorAll('.tab-btn')[1]); return false;">Regístrate
+            gratis</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+
+</html>

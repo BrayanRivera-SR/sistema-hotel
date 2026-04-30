@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habitaciones — Hotel Arena</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <style>
+        :root {
+            --gold: #C9A96E;
+            --gold-light: #E8D5A3;
+            --gold-dark: #9A7340;
+            --dark: #1A1209;
+            --cream: #F9F4EC;
+            --cream-dark: #F0E8D8;
+            --text: #3A2E1C;
+            --text-light: #7A6A50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 60px;
+            background: rgba(26, 18, 9, 0.97);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-logo .wordmark {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 300;
+            color: white;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            display: block;
+        }
+
+        .nav-logo .tagline {
+            font-size: 9px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 300;
+            margin-top: 2px;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 400;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: transparent !important;
+            border: 1px solid var(--gold) !important;
+            color: var(--gold) !important;
+            padding: 9px 22px !important;
+            font-size: 10px !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold) !important;
+            color: var(--dark) !important;
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            padding-top: 90px;
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1600&q=80') center/cover no-repeat;
+            opacity: 0.18;
+        }
+
+        .page-header-inner {
+            position: relative;
+            padding: 70px 60px 80px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: end;
+            gap: 40px;
+        }
+
+        .page-tag {
+            font-size: 9px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 14px;
+            font-weight: 400;
+        }
+
+        .page-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(40px, 5vw, 64px);
+            font-weight: 300;
+            color: white;
+            line-height: 1.1;
+        }
+
+        .page-title em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .page-desc {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.55);
+            font-weight: 300;
+            margin-top: 16px;
+            max-width: 480px;
+            line-height: 1.8;
+        }
+
+        /* FILTER BAR */
+        .filter-bar {
+            background: white;
+            border-bottom: 1px solid #e8e0d0;
+            padding: 0 60px;
+            display: flex;
+            gap: 0;
+            align-items: stretch;
+        }
+
+        .filter-btn {
+            padding: 18px 28px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-family: 'Jost', sans-serif;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.3s;
+            font-weight: 400;
+            margin-bottom: -1px;
+        }
+
+        .filter-btn:hover {
+            color: var(--gold-dark);
+        }
+
+        .filter-btn.active {
+            color: var(--gold-dark);
+            border-bottom-color: var(--gold-dark);
+            font-weight: 500;
+        }
+
+        /* ROOMS SECTION */
+        .rooms-section {
+            padding: 70px 60px;
+        }
+
+        /* ROOM FEATURED */
+        .room-featured {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            background: white;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+            margin-bottom: 24px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .room-featured:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 56px rgba(0, 0, 0, 0.13);
+        }
+
+        .room-featured .img-wrap {
+            position: relative;
+            overflow: hidden;
+            min-height: 420px;
+        }
+
+        .room-featured .img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+            display: block;
+        }
+
+        .room-featured:hover .img-wrap img {
+            transform: scale(1.04);
+        }
+
+        .room-featured .img-badge {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            background: var(--gold-dark);
+            color: white;
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 7px 14px;
+        }
+
+        .room-featured .room-info {
+            padding: 50px 52px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .room-cat {
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .room-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 300;
+            color: var(--dark);
+            margin-bottom: 8px;
+            line-height: 1.1;
+        }
+
+        .room-subtitle {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+            font-weight: 300;
+        }
+
+        .room-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .feature-tag {
+            background: var(--cream-dark);
+            color: var(--text-light);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 7px 14px;
+            font-weight: 400;
+        }
+
+        .room-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 32px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .price-amount {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 300;
+            color: var(--dark);
+            line-height: 1;
+        }
+
+        .price-suffix {
+            font-size: 12px;
+            color: var(--text-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .btn-reservar {
+            display: inline-block;
+            background: var(--gold-dark);
+            color: white;
+            padding: 16px 40px;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-family: 'Jost', sans-serif;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-reservar:hover {
+            background: var(--dark);
+        }
+
+        /* ROOM CARDS GRID */
+        .rooms-grid-small {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            margin-bottom: 24px;
+        }
+
+        .room-card-small {
+            background: white;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .room-card-small:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .room-card-small .img-wrap {
+            position: relative;
+            overflow: hidden;
+            height: 240px;
+        }
+
+        .room-card-small .img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+            display: block;
+        }
+
+        .room-card-small:hover .img-wrap img {
+            transform: scale(1.06);
+        }
+
+        .room-card-small .card-body {
+            padding: 28px 28px 32px;
+        }
+
+        .room-card-small .room-title {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        .room-card-small .price-row {
+            margin-bottom: 20px;
+        }
+
+        .room-card-small .price-amount {
+            font-size: 32px;
+        }
+
+        .room-card-small .btn-reservar {
+            width: 100%;
+            text-align: center;
+            display: block;
+            padding: 13px;
+            font-size: 9px;
+        }
+
+        /* STATE BADGES */
+        .badge {
+            display: inline-block;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .badge-available {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .badge-limited {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(26, 18, 9, 0.7);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        .modal {
+            background: white;
+            max-width: 580px;
+            width: 100%;
+            border-radius: 2px;
+            overflow: hidden;
+            animation: slideUp 0.35s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1
+            }
+        }
+
+        .modal-header {
+            background: var(--dark);
+            padding: 32px 40px;
+            position: relative;
+        }
+
+        .modal-tag {
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .modal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 300;
+            color: white;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s;
+            line-height: 1;
+            padding: 4px;
+        }
+
+        .modal-close:hover {
+            color: var(--gold);
+        }
+
+        .modal-body {
+            padding: 36px 40px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 18px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .form-input {
+            border: 1px solid #e0d8cc;
+            padding: 13px 16px;
+            font-family: 'Jost', sans-serif;
+            font-size: 14px;
+            color: var(--text);
+            background: var(--cream);
+            outline: none;
+            transition: border-color 0.3s;
+            border-radius: 0;
+        }
+
+        .form-input:focus {
+            border-color: var(--gold);
+            background: white;
+        }
+
+        .form-divider {
+            border: none;
+            border-top: 1px solid #e8e0d0;
+            margin: 24px 0;
+        }
+
+        .reservation-summary {
+            background: var(--cream-dark);
+            padding: 20px 22px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            color: var(--dark);
+            font-weight: 300;
+        }
+
+        .summary-price {
+            text-align: right;
+        }
+
+        .summary-price .summary-value {
+            font-size: 28px;
+            color: var(--gold-dark);
+        }
+
+        .btn-confirm {
+            width: 100%;
+            background: var(--gold-dark);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-family: 'Jost', sans-serif;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-confirm:hover {
+            background: var(--dark);
+        }
+
+        .modal-note {
+            font-size: 11px;
+            color: var(--text-light);
+            text-align: center;
+            margin-top: 14px;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* SUCCESS */
+        .success-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(26, 18, 9, 0.8);
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+        }
+
+        .success-overlay.open {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .success-box {
+            background: white;
+            padding: 60px 50px;
+            text-align: center;
+            max-width: 440px;
+            animation: slideUp 0.4s ease;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin: 0 auto 24px;
+            color: var(--gold);
+        }
+
+        .success-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 300;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .success-msg {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 8px;
+        }
+
+        .success-code {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            color: var(--gold-dark);
+            letter-spacing: 4px;
+            margin: 16px 0;
+        }
+
+        .btn-close-success {
+            margin-top: 28px;
+            border: 1px solid var(--gold-dark);
+            color: var(--gold-dark);
+            padding: 13px 40px;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-family: 'Jost', sans-serif;
+            background: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-close-success:hover {
+            background: var(--gold-dark);
+            color: white;
+        }
+
+        /* FOOTER */
+        .footer-simple {
+            background: #0F0A04;
+            padding: 40px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 11px;
+        }
+
+        .footer-simple .wordmark {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        /* NEW STATES */
+        .loading,
+        .no-results {
+            grid-column: 1 / -1;
+            padding: 100px;
+            text-align: center;
+            font-size: 18px;
+            color: var(--text-light);
+            background: white;
+            border: 1px solid var(--cream-dark);
+        }
+
+        .error-msg {
+            grid-column: 1 / -1;
+            padding: 40px;
+            background: #ffebee;
+            color: #c62828;
+            text-align: center;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">
+            <span class="wordmark">Hotel Arena</span>
+            <span class="tagline">Lima, Perú · Est. 2018</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="rooms.html" class="active">Habitaciones</a></li>
+            <li><a href="login.html" class="nav-cta">Acceder</a></li>
+        </ul>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <div class="page-header-inner">
+            <div>
+                <p class="page-tag">Catálogo de Habitaciones</p>
+                <h1 class="page-title">Encuentra tu <em>refugio</em><br>perfecto</h1>
+                <p class="page-desc">Selecciona entre nuestras tres categorías de habitaciones, cada una diseñada con
+                    los más altos estándares de comodidad y elegancia.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterRooms('all', this)">Todas</button>
+        <button class="filter-btn" onclick="filterRooms('estándar', this)">Estándar</button>
+        <button class="filter-btn" onclick="filterRooms('deluxe', this)">Deluxe</button>
+        <button class="filter-btn" onclick="filterRooms('suite', this)">Suite Premium</button>
+    </div>
+
+    <!-- ROOMS -->
+    <div class="rooms-section">
+        <!-- El contenido se cargará dinámicamente desde rooms.js -->
+        <div class="rooms-grid-small">
+            <div class="loading">Iniciando catálogo...</div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer-simple">
+        <span class="wordmark">Hotel Arena</span>
+        <span>© 2026 Hotel Arena · Lima, Perú</span>
+    </footer>
+
+    <!-- RESERVATION MODAL -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <p class="modal-tag">Formulario de Reserva</p>
+                <h3 class="modal-title" id="modalTitle">Suite Premium</h3>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="reservation-summary">
+                    <div>
+                        <div class="summary-label">Habitación</div>
+                        <div class="summary-value" id="summaryRoom">Suite Premium</div>
+                    </div>
+                    <div class="summary-price">
+                        <div class="summary-label">Precio por noche</div>
+                        <div class="summary-value" id="summaryPrice">S/ 520</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Nombre completo</label>
+                        <input type="text" class="form-input" placeholder="Juan Pérez" id="guestName">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">DNI / Pasaporte</label>
+                        <input type="text" class="form-input" placeholder="12345678" id="guestDni">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Teléfono</label>
+                        <input type="tel" class="form-input" placeholder="+51 999 999 999" id="guestPhone">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Correo electrónico</label>
+                        <input type="email" class="form-input" placeholder="correo@ejemplo.com" id="guestEmail">
+                    </div>
+                </div>
+
+                <hr class="form-divider">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Fecha de llegada</label>
+                        <input type="date" class="form-input" id="modalCheckin">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Fecha de salida</label>
+                        <input type="date" class="form-input" id="modalCheckout">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Número de huéspedes</label>
+                    <select class="form-input" id="guestCount">
+                        <option>1 huésped</option>
+                        <option selected>2 huéspedes</option>
+                        <option>3 huéspedes</option>
+                        <option>4 huéspedes</option>
+                    </select>
+                </div>
+
+                <button class="btn-confirm" onclick="confirmReservation()">Confirmar Reserva</button>
+                <p class="modal-note">⚠️ El pago se realiza en recepción al momento del check-in.<br>Recibirás un código
+                    de confirmación por correo electrónico.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-box">
+            <div class="success-icon">✓</div>
+            <h3 class="success-title">¡Reserva Confirmada!</h3>
+            <p class="success-msg">Tu solicitud ha sido registrada exitosamente. Revisa tu correo para los detalles.</p>
+            <div class="success-code" id="reservationCode">#HAR-00000</div>
+            <p class="success-msg" style="font-size:12px;">Estado de reserva: <strong>Pendiente de confirmación</strong>
+            </p>
+            <button class="btn-close-success"
+                onclick="document.getElementById('successOverlay').classList.remove('open')">Cerrar</button>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/rooms.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.AuthService) {
+                AuthService.updateNavbar();
+            }
+        });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+
+</html>
